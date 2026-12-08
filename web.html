@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Amazon | Online Shopping</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #e3e6e6;
+            color: #222;
+        }
+
+        /* Main Navbar */
+
+        .main-navbar {
+            background: #131921;
+            padding: 12px 0;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff9900;
+        }
+
+        .nav-location {
+            color: white;
+            font-size: 11px;
+        }
+
+        .nav-location strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background: #febd69;
+            border: none;
+            padding: 0 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #f3a847;
+        }
+
+        .nav-account {
+            color: white;
+            font-size: 11px;
+            text-decoration: none;
+        }
+
+        .nav-account strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .cart-link {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .cart-link i {
+            font-size: 25px;
+        }
+
+        /* Category Navbar */
+
+        .category-nav {
+            background: #232f3e;
+            padding: 12px 20px;
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .category-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .category-nav a:hover {
+            color: #ff9900;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 380px;
+            background:
+                linear-gradient(
+                    to right,
+                    rgba(0, 0, 0, 0.75),
+                    rgba(0, 0, 0, 0.1)
+                ),
+                url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80');
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            padding: 50px;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+
+        .hero-btn {
+            background: #ff9900;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #febd69;
+            transform: translateY(-3px);
+        }
+
+        /* General Sections */
+
+        .section {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* Categories */
+
+        .category-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            text-align: center;
+            height: 100%;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .category-card i {
+            font-size: 42px;
+            color: #ff9900;
+        }
+
+        .category-card h5 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Filter Buttons */
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .filter-btn {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #232f3e;
+            color: white;
+            border-color: #232f3e;
+        }
+
+        /* Product Cards */
+
+        .product-card {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            height: 100%;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: visible;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-card h5 {
+            font-size: 15px;
+            font-weight: 600;
+            min-height: 40px;
+        }
+
+        .rating {
+            color: #f5a623;
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .price {
+            color: #b12704;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .old-price {
+            color: #777;
+            font-size: 12px;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: #cc0c39;
+            color: white;
+            font-size: 11px;
+            padding: 5px 9px;
+            border-radius: 3px;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+        }
+
+        .product-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+
+        .add-btn {
+            background: #ffd814;
+            border: none;
+            padding: 9px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .add-btn:hover {
+            background: #f7ca00;
+        }
+
+        .buy-btn {
+            background: #ff9900;
+            border: none;
+            padding: 9px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .buy-btn:hover {
+            background: #f3a847;
+        }
+
+        /* No Products */
+
+        #noProducts {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        /* Toast Message */
+
+        .toast-message {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #232f3e;
+            color: white;
+            padding: 15px 22px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+            display: none;
+            font-size: 14px;
+        }
+
+        .toast-message i {
+            color: #ffd814;
+            margin-right: 8px;
+        }
+
+        /* Back To Top */
+
+        .back-top {
+            display: block;
+            background: #37475a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+            color: white;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #131921;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-weight: 800;
+        }
+
+        footer h3 span {
+            color: #ff9900;
+        }
+
+        footer p {
+            color: #ccc;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            margin: 8px 12px;
+            display: inline-block;
+            font-size: 13px;
+        }
+
+        footer a:hover {
+            color: #ff9900;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 992px) {
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .nav-location {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .main-navbar {
+                padding: 15px 0;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .hero {
+                min-height: 300px;
+                padding: 25px;
+                background-position: center;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .section {
+                padding: 30px 0;
+            }
+
+            .section-title {
+                font-size: 21px;
+            }
+
+            .product-card {
+                padding: 12px;
+            }
+
+            .product-card img {
+                height: 140px;
+            }
+
+            .product-card h5 {
+                font-size: 13px;
+            }
+
+            .price {
+                font-size: 18px;
+            }
+
+            .filter-btn {
+                padding: 8px 14px;
+            }
+
+            .toast-message {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .product-card img {
+                height: 115px;
+            }
+
+            .product-card h5 {
+                font-size: 12px;
+            }
+
+            .product-card {
+                padding: 10px;
+            }
+
+            .add-btn,
+            .buy-btn {
+                font-size: 11px;
+                padding: 8px 4px;
+            }
+        }
+
+
+        /* Product Details Popup */
+
+.product-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.modal-content-box img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.close-modal {
+    float: right;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+
+/* Spin & Win Wheel */
+
+.spin-wheel {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff6384 0deg 60deg,
+        #ffcd56 60deg 120deg,
+        #36a2eb 120deg 180deg,
+        #9966ff 180deg 240deg,
+        #4bc0c0 240deg 300deg,
+        #ff9f40 300deg 360deg
+    );
+    border: 8px solid white;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 4s cubic-bezier(0.15, 0.8, 0.2, 1);
+}
+
+.spin-wheel span {
+    position: absolute;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.spin-wheel span:nth-child(1) {
+    top: 25px;
+    left: 110px;
+}
+
+.spin-wheel span:nth-child(2) {
+    top: 75px;
+    right: 20px;
+}
+
+.spin-wheel span:nth-child(3) {
+    bottom: 75px;
+    right: 20px;
+}
+
+.spin-wheel span:nth-child(4) {
+    bottom: 25px;
+    left: 110px;
+}
+
+.spin-wheel span:nth-child(5) {
+    bottom: 75px;
+    left: 20px;
+}
+
+.spin-wheel span:nth-child(6) {
+    top: 75px;
+    left: 20px;
+}
+
+
+
+
+/* Live Chat Support */
+
+.chat-support {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9998;
+}
+
+.chat-toggle {
+    background: #ff9900;
+    color: #131921;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+.chat-toggle:hover {
+    background: #febd69;
+}
+
+.chat-box {
+    display: none;
+    position: absolute;
+    bottom: 65px;
+    right: 0;
+    width: 320px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+}
+
+.chat-header {
+    background: #131921;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header h5 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.chat-header small {
+    color: #4ade80;
+    font-size: 11px;
+}
+
+.chat-header button {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+}
+
+.chat-body {
+    height: 280px;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f5f5f5;
+}
+
+.bot-message,
+.user-message {
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    max-width: 85%;
+}
+
+.bot-message {
+    background: white;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #d9fdd3;
+    margin-left: auto;
+}
+
+.chat-footer {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+}
+
+.chat-footer input {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 9px 12px;
+    outline: none;
+    font-size: 12px;
+}
+
+.chat-footer button {
+    background: #ff9900;
+    border: none;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+}
+
+@media(max-width: 400px) {
+    .chat-box {
+        width: 290px;
+        right: -10px;
+    }
+}
+
+
+
+/* Customer Reviews */
+.rating-stars {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.rating-stars i {
+    font-size: 30px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.rating-stars i.active {
+    color: #ffc107;
+}
+
+#reviewList {
+    margin-top: 20px;
+}
+
+.review-card {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border-left: 4px solid #ffc107;
+}
+
+.review-card h6 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.review-card .review-rating {
+    color: #ffc107;
+    margin-bottom: 8px;
+}
+
+.review-card p {
+    margin-bottom: 0;
+    color: #555;
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navbar -->
+
+    <nav class="main-navbar">
+        <div class="container-fluid px-3">
+
+            <div class="row align-items-center g-3">
+
+                <!-- Logo -->
+
+                <div class="col-6 col-lg-2">
+                    <a href="#" class="logo">
+                        amazon<span>.</span>
+                    </a>
+                </div>
+
+                <!-- Delivery Location -->
+
+                <div class="col-lg-2">
+                    <div class="nav-location">
+                        <i class="bi bi-geo-alt"></i>
+                        Deliver to
+                        <strong>India</strong>
+                    </div>
+                </div>
+
+                <!-- Search -->
+
+                <div class="col-12 col-lg-5 order-3 order-lg-2">
+                    <form class="search-box" id="searchForm">
+
+                        <input type="text"
+                               id="searchInput"
+                               placeholder="Search Amazon products..."
+                               aria-label="Search products">
+
+                        <button type="submit" aria-label="Search">
+                            <i class="bi bi-search"></i>
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Account -->
+
+                <div class="col-6 col-lg-1 text-end order-2 order-lg-3">
+                    <a href="#" class="nav-account">
+                        Hello, User
+                        <strong>Account</strong>
+                    </a>
+                </div>
+
+                <!-- Cart -->
+
+                <div class="col-6 col-lg-2 text-end order-4">
+                   <a href="javascript:void(0)" class="cart-link"
+   onclick="openCart()">
+
+    <i class="bi bi-cart3"></i>
+    Cart (<span id="cartCount">0</span>)
+
+</a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Navbar -->
+
+    <div class="category-nav">
+
+        <a href="#products">☰ All</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Today's Deals</a>
+        <a href="#products" data-filter-link="electronics">Electronics</a>
+        <a href="#products" data-filter-link="fashion">Fashion</a>
+        <a href="#products" data-filter-link="home">Home</a>
+        <a href="#footer">Contact</a>
+
+    </div>
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div>
+            <h1>Welcome to Amazon</h1>
+
+            <p>
+                Discover amazing products at amazing prices.
+            </p>
+
+            <button class="hero-btn" onclick="scrollToProducts()">
+                Shop Now <i class="bi bi-arrow-right"></i>
+            </button>
+        </div>
+
+    </section>
+
+
+
+    <!-- Categories -->
+
+    <section class="section" id="categories">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Shop By Category
+            </h2>
+
+            <div class="row g-3">
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card"
+                         onclick="filterProducts('electronics')">
+
+                        <i class="bi bi-phone"></i>
+                        <h5>Electronics</h5>
+
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card"
+                         onclick="filterProducts('fashion')">
+
+                        <i class="bi bi-handbag"></i>
+                        <h5>Fashion</h5>
+
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card"
+                         onclick="filterProducts('home')">
+
+                        <i class="bi bi-house"></i>
+                        <h5>Home</h5>
+
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="category-card"
+                         onclick="filterProducts('books')">
+
+                        <i class="bi bi-book"></i>
+                        <h5>Books</h5>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+
+    <section class="section" id="products">
+
+        <div class="container">
+
+            <h2 class="section-title">
+                Best Selling Products
+            </h2>
+
+            <!-- Filter Buttons -->
+
+            <div class="filter-buttons">
+
+                <button class="filter-btn active"
+                        onclick="filterProducts('all', this)">
+                    All Products
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProducts('electronics', this)">
+                    Electronics
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProducts('fashion', this)">
+                    Fashion
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProducts('home', this)">
+                    Home
+                </button>
+
+                <button class="filter-btn"
+                        onclick="filterProducts('books', this)">
+                    Books
+                </button>
+
+            </div>
+
+            <!-- Product Grid -->
+
+            <div class="row g-3 g-md-4" id="productContainer">
+
+                <!-- Product 1 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item" data-category="electronics">
+
+                    <div class="product-card">
+
+                        <span class="discount">20% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80"
+                             alt="Wireless Headphones">
+
+                        <h5>Wireless Headphones</h5>
+
+                       <!--  <button class="btn btn-outline-dark btn-sm mt-2"
+        onclick="openProductModal(
+            'Wireless Headphones',
+            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80',
+            1499
+        )">
+    View Details
+</button> -->
+
+
+<button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Wireless Headphones',
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80',
+        1499
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★★ <span class="text-muted">(120)</span>
+                        </div>
+
+                        <p class="price">₹1,499</p>
+                        <p class="old-price">₹1,899</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Wireless Headphones')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Wireless Headphones')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="electronics">
+
+                    <div class="product-card">
+
+                        <span class="discount">15% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80"
+                             alt="Smart Watch">
+
+                        <h5>Smart Watch</h5>
+
+
+                        <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Smart Watch',
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80',
+        2999
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★★ <span class="text-muted">(85)</span>
+                        </div>
+
+                        <p class="price">₹2,999</p>
+                        <p class="old-price">₹3,499</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Smart Watch')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Smart Watch')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="fashion">
+
+                    <div class="product-card">
+
+                        <span class="discount">25% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+                             alt="Running Shoes">
+
+                        <h5>Running Shoes</h5>
+
+
+                        <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Running Shoes',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★☆ <span class="text-muted">(90)</span>
+                        </div>
+
+                        <p class="price">₹1,899</p>
+                        <p class="old-price">₹2,499</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Running Shoes')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Running Shoes')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="books">
+
+                    <div class="product-card">
+
+                        <span class="discount">10% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80"
+                             alt="Premium Notebook">
+
+                        <h5>Premium Notebook</h5>
+
+                        <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Premium Notebook',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★★ <span class="text-muted">(45)</span>
+                        </div>
+
+                        <p class="price">₹299</p>
+                        <p class="old-price">₹349</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Premium Notebook')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Premium Notebook')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="electronics">
+
+                    <div class="product-card">
+
+                        <span class="discount">18% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80"
+                             alt="Smartphone">
+
+                        <h5>Smartphone</h5>
+
+                        <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Smartphone',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★★ <span class="text-muted">(210)</span>
+                        </div>
+
+                        <p class="price">₹12,999</p>
+                        <p class="old-price">₹15,999</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Smartphone')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Smartphone')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="electronics">
+
+                    <div class="product-card">
+
+                        <span class="discount">12% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=500&q=80"
+                             alt="Digital Camera">
+
+                        <h5>Digital Camera</h5>
+
+
+                         <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Digital Camera',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★☆ <span class="text-muted">(65)</span>
+                        </div>
+
+                        <p class="price">₹8,499</p>
+                        <p class="old-price">₹9,699</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Digital Camera')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Digital Camera')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="electronics">
+
+                    <div class="product-card">
+
+                        <span class="discount">30% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=500&q=80"
+                             alt="Bluetooth Speaker">
+
+                        <h5>Bluetooth Speaker</h5>
+
+                         <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Bluetooth Speaker',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★★ <span class="text-muted">(150)</span>
+                        </div>
+
+                        <p class="price">₹999</p>
+                        <p class="old-price">₹1,499</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Bluetooth Speaker')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Bluetooth Speaker')">
+                                Buy Now
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+
+                <div class="col-6 col-md-4 col-lg-3 product-item"
+                     data-category="home">
+
+                    <div class="product-card">
+
+                        <span class="discount">15% OFF</span>
+
+                        <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=500&q=80"
+                             alt="Modern Chair">
+
+                        <h5>Modern Chair</h5>
+
+                          <button class="btn btn-outline-dark btn-sm mt-2"
+    onclick="openProductModal(
+        'Modern Chair',
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80',
+        1899
+    )">
+    View Details
+</button>
+
+                        <div class="rating">
+                            ★★★★☆ <span class="text-muted">(55)</span>
+                        </div>
+
+                        <p class="price">₹3,499</p>
+                        <p class="old-price">₹4,099</p>
+
+                        <div class="product-buttons">
+
+                            <button class="add-btn"
+                                    onclick="addToCart('Modern Chair')">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+
+                            <button class="buy-btn"
+                                    onclick="buyNow('Modern Chair')">
+                                Buy Now
+                            </button>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- No Products Message -->
+    <div class="container mb-4">
+        <p id="noProducts" class="text-center">
+            No products found.
+        </p>
+    </div>
+
+
+
+
+<!-- Customer Reviews Section -->
+<section class="container my-5" id="reviews">
+
+    <div class="bg-white p-4 rounded-4 shadow-sm">
+
+        <h2 class="fw-bold mb-3">
+            ⭐ Customer Reviews
+        </h2>
+
+        <p class="text-muted">
+            Share your shopping experience with us!
+        </p>
+
+        <!-- Rating -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">
+                Your Rating
+            </label>
+
+            <div id="ratingStars" class="rating-stars">
+                <i class="bi bi-star" onclick="setRating(1)"></i>
+                <i class="bi bi-star" onclick="setRating(2)"></i>
+                <i class="bi bi-star" onclick="setRating(3)"></i>
+                <i class="bi bi-star" onclick="setRating(4)"></i>
+                <i class="bi bi-star" onclick="setRating(5)"></i>
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <form id="reviewForm">
+
+            <input type="text"
+                   id="reviewName"
+                   class="form-control mb-3"
+                   placeholder="Enter your name"
+                   required>
+
+            <textarea id="reviewText"
+                      class="form-control mb-3"
+                      rows="3"
+                      placeholder="Write your review..."
+                      required></textarea>
+
+            <button type="submit" class="btn btn-warning">
+                Submit Review
+            </button>
+
+        </form>
+
+        <hr>
+
+        <h5 class="fw-bold mb-3">Recent Reviews</h5>
+
+        <div id="reviewList">
+            <p class="text-muted">No reviews yet. Be the first to review!</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+<!-- Shopping Cart Section -->
+<section class="container my-4" id="cartSection" style="display: none;">
+
+    <div class="bg-white p-4 rounded shadow-sm">
+
+        <h3 class="mb-3">
+            <i class="bi bi-cart3"></i> Your Shopping Cart
+        </h3>
+
+        <div id="cartItems">
+            <p class="text-muted">Your cart is empty.</p>
+        </div>
+
+        <h5 class="mt-3">
+            Total: ₹<span id="cartTotal">0</span>
+        </h5>
+
+        <button class="btn btn-warning mt-2"
+                onclick="clearCart()">
+            Clear Cart
+        </button>
+
+        <button class="btn btn-success mt-2"
+        onclick="openCheckout()">
+    Proceed to Checkout
+</button>
+
+    </div>
+
+</section>
+
+
+<!-- Checkout Section -->
+<section class="container my-4" id="checkoutSection" style="display: none;">
+
+    <div class="bg-white p-4 rounded shadow-sm">
+
+        <h3 class="mb-4">
+            <i class="bi bi-credit-card"></i> Checkout
+        </h3>
+
+        <form id="checkoutForm">
+
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control"
+                       id="customerName"
+                       placeholder="Enter your name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile Number</label>
+                <input type="tel" class="form-control"
+                       id="customerPhone"
+                       placeholder="Enter mobile number"
+                       pattern="[0-9]{10}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Delivery Address</label>
+                <textarea class="form-control"
+                          id="customerAddress"
+                          rows="3"
+                          placeholder="Enter your address"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning">
+                Place Order
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+
+<!--- product Details Popup -->
+<div class="product-modal" id="productModal">
+
+    <div class="modal-content-box">
+
+        <button class="close-modal" onclick="closeProductModal()">
+            &times;
+        </button>
+
+        <img id="modalImage" src="" alt="Product Image">
+
+        <h3 id="modalName"></h3>
+
+        <p class="price" id="modalPrice"></p>
+
+        <p id="modalDescription">
+            Discover this amazing product at a great price.
+        </p>
+
+        <button class="add-btn"
+                id="modalAddButton">
+            Add to Cart
+        </button>
+
+    </div>
+
+</div>
+
+
+
+
+    <!-- Toast Message -->
+    <div class="toast-message" id="toastMessage">
+        <i class="bi bi-check-circle"></i>
+        <span id="toastText">Product added to cart!</span>
+    </div>
+
+
+    <!-- Spin & Win Section -->
+<section class="container my-4 text-center" id="spinSection">
+
+    <div class="p-4 rounded-4 shadow"
+         style="background: linear-gradient(135deg, #fff3cd, #ffe0b2);">
+
+        <h2 class="fw-bold">🎁 Spin & Win</h2>
+
+        <p>Spin the wheel and win exciting discounts!</p>
+
+        <div id="spinWheel" class="spin-wheel mx-auto">
+            <span>5%</span>
+            <span>10%</span>
+            <span>20%</span>
+            <span>50%</span>
+            <span>15%</span>
+            <span>25%</span>
+        </div>
+
+        <button class="btn btn-dark mt-4 px-4"
+                onclick="spinWheel()">
+            🎡 SPIN NOW
+        </button>
+
+        <h4 id="spinResult" class="mt-3 fw-bold"></h4>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Live Chat Support -->
+<div class="chat-support">
+
+    <button class="chat-toggle" onclick="toggleChat()">
+        <i class="bi bi-chat-dots-fill"></i>
+        Chat Support
+    </button>
+
+    <div class="chat-box" id="chatBox">
+
+        <div class="chat-header">
+            <div>
+                <h5>Amazon Support 💬</h5>
+                <small>● Online | We're here to help</small>
+            </div>
+
+            <button onclick="toggleChat()">×</button>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="bot-message">
+                Hello! 👋 Welcome to Amazon Shopping.
+                How can I help you today?
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="chatInput"
+                   placeholder="Type your message...">
+
+            <button onclick="sendMessage()">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- Back To Top -->
+    <a href="#" class="back-top">
+        Back to top ↑
+    </a>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <h3>amazon<span>.</span></h3>
+
+        <p class="mt-3">
+            Your favorite online shopping destination.
+        </p>
+
+        <div>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#footer">Contact</a>
+        </div>
+
+        <p class="mt-3">
+            © <span id="year"></span> Amazon Shopping Demo.
+            Made for learning purposes.
+        </p>
+    </footer>
+
+
+
+
+
+    <!-- JavaScript -->
+    <script>
+
+        let cartCount = 0;
+        let activeCategory = "all";
+        let searchText = "";
+
+        // Category Filter
+        function filterProducts(category, button) {
+
+            activeCategory = category;
+
+            document.querySelectorAll(".filter-btn").forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            if (button) {
+                button.classList.add("active");
+            } else {
+                document.querySelectorAll(".filter-btn").forEach(function(btn) {
+                    if (btn.getAttribute("onclick").includes("'" + category + "'")) {
+                        btn.classList.add("active");
+                    }
+                });
+            }
+
+            applyFilters();
+        }
+
+        // Search and Category Combined
+        function applyFilters() {
+
+            const products = document.querySelectorAll(".product-item");
+            let visibleCount = 0;
+
+            products.forEach(function(product) {
+
+                const category = product.getAttribute("data-category");
+                const name = product.querySelector("h5").textContent.toLowerCase();
+
+                const categoryMatch =
+                    activeCategory === "all" || category === activeCategory;
+
+                const searchMatch =
+                    name.includes(searchText);
+
+                if (categoryMatch && searchMatch) {
+                    product.style.display = "";
+                    visibleCount++;
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+
+            document.getElementById("noProducts").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+
+        // Category Navbar Links
+        document.querySelectorAll("[data-filter-link]").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+                filterProducts(this.getAttribute("data-filter-link"));
+            });
+
+        });
+
+        // Search
+        document.getElementById("searchForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            searchText = document.getElementById("searchInput")
+                .value.trim().toLowerCase();
+
+            applyFilters();
+
+            document.getElementById("products").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        });
+
+        // Add To Cart
+        
+let cart = [];
+
+const productPrices = {
+    "Wireless Headphones": 1499,
+    "Smart Watch": 2999,
+    "Running Shoes": 1899,
+    "Premium Notebook": 299,
+    "Smartphone": 12999,
+    "Digital Camera": 8499,
+    "Bluetooth Speaker": 999,
+    "Modern Chair": 3499
+};
+
+// Add To Cart
+function addToCart(productName) {
+
+    const price = productPrices[productName];
+
+    const existingProduct = cart.find(function(item) {
+        return item.name === productName;
+    });
+
+    if (existingProduct) {
+        existingProduct.quantity++;
+    } else {
+        cart.push({
+            name: productName,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    showToast(productName + " added to cart!");
+}
+
+// Update Cart
+function updateCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const cartSection = document.getElementById("cartSection");
+
+    let total = 0;
+    let totalQuantity = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p class="text-muted">Your cart is empty.</p>';
+
+        cartSection.style.display = "none";
+    } else {
+
+        cartSection.style.display = "block";
+
+        cart.forEach(function(item) {
+
+            const itemTotal = item.price * item.quantity;
+
+            total += itemTotal;
+            totalQuantity += item.quantity;
+
+            cartItems.innerHTML += `
+                <div class="d-flex justify-content-between
+                            align-items-center border-bottom py-3">
+
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p class="mb-0 text-muted">
+                            ₹${item.price} × ${item.quantity}
+                        </p>
+                    </div>
+
+                    <strong>₹${itemTotal}</strong>
+                 <button class="btn btn-danger btn-sm"
+        onclick="removeFromCart('${item.name}')">
+    Remove
+</button>
+
+
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("cartCount").textContent = totalQuantity;
+    document.getElementById("cartTotal").textContent = total;
+}
+
+
+// Remove Individual Product
+function removeFromCart(productName) {
+
+    cart = cart.filter(function(item) {
+        return item.name !== productName;
+    });
+
+    updateCart();
+
+    showToast(productName + " removed from cart!");
+}
+
+// Clear Cart
+function clearCart() {
+
+    cart = [];
+    updateCart();
+
+    showToast("Cart cleared!");
+}
+
+
+
+function openCart() {
+
+    const cartSection = document.getElementById("cartSection");
+
+    cartSection.style.display = "block";
+
+    cartSection.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+
+// Open Checkout
+function openCheckout() {
+
+    if (cart.length === 0) {
+        showToast("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("checkoutSection").style.display = "block";
+
+    document.getElementById("checkoutSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+
+// Open Product Details
+function openProductModal(name, image, price) {
+
+    document.getElementById("modalName").textContent = name;
+
+    document.getElementById("modalImage").src = image;
+
+    document.getElementById("modalPrice").textContent = "₹" + price;
+
+    document.getElementById("productModal").style.display = "flex";
+
+    document.getElementById("modalAddButton").onclick = function() {
+        addToCart(name);
+        closeProductModal();
+    };
+}
+
+// Close Product Details
+function closeProductModal() {
+
+    document.getElementById("productModal").style.display = "none";
+}
+
+
+        // Buy Now
+        function buyNow(productName) {
+            showToast("You selected " + productName + "!");
+        }
+
+        // Toast
+        function showToast(message) {
+
+            const toast = document.getElementById("toastMessage");
+
+            document.getElementById("toastText").textContent = message;
+
+            toast.style.display = "block";
+
+            setTimeout(function() {
+                toast.style.display = "none";
+            }, 2500);
+        }
+
+        // Shop Now Button
+        function scrollToProducts() {
+
+            document.getElementById("products").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // Place Order
+document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value;
+
+    showToast("Thank you " + name + "! Your order has been placed.");
+
+    cart = [];
+
+    updateCart();
+
+    document.getElementById("checkoutForm").reset();
+
+    document.getElementById("checkoutSection").style.display = "none";
+
+});
+
+        // Dynamic Year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+
+
+let currentRotation = 0;
+
+function spinWheel() {
+
+    const wheel = document.getElementById("spinWheel");
+    const result = document.getElementById("spinResult");
+    const spinButton = document.querySelector("#spinSection button");
+
+    if (spinButton.disabled) return;
+
+    spinButton.disabled = true;
+
+    const discounts = [5, 10, 20, 50, 15, 25];
+
+    const randomIndex = Math.floor(Math.random() * discounts.length);
+
+    const winningDiscount = discounts[randomIndex];
+
+    const extraRotation = 360 * 5 + (360 - randomIndex * 60 - 30);
+
+    currentRotation += extraRotation;
+
+    wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+    result.innerHTML = "Good Luck! 🎉";
+
+    setTimeout(function() {
+
+        const couponCode = "AMAZON" + winningDiscount;
+
+        result.innerHTML =
+            "Congratulations! You won " +
+            winningDiscount +
+            "% OFF 🎁" +
+            "<br><small>Your Coupon Code: " +
+            couponCode +
+            "</small>";
+
+        spinButton.disabled = false;
+
+    }, 4000);
+}
+
+
+
+// Open and Close Chat
+function toggleChat() {
+
+    const chatBox = document.getElementById("chatBox");
+
+    if (chatBox.style.display === "block") {
+        chatBox.style.display = "none";
+    } else {
+        chatBox.style.display = "block";
+    }
+}
+
+
+// Send Chat Message
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+    const chatBody = document.getElementById("chatBody");
+
+    const message = input.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    chatBody.innerHTML += `
+        <div class="user-message">
+            ${message}
+        </div>
+    `;
+
+    input.value = "";
+
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    setTimeout(function() {
+
+        const reply = `
+            <div class="bot-message">
+                Thanks for contacting us! 😊
+                Our demo support assistant received your message.
+                Please ask about products, orders or delivery.
+            </div>
+        `;
+
+        chatBody.innerHTML += reply;
+
+        chatBody.scrollTop = chatBody.scrollHeight;
+
+    }, 800);
+}
+
+
+// Send Message Using Enter Key
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+
+
+/* Customer Reviews System */
+
+let selectedRating = 0;
+
+function setRating(rating) {
+    selectedRating = rating;
+
+    const stars = document.querySelectorAll("#ratingStars i");
+
+    stars.forEach((star, index) => {
+        if (index < rating) {
+            star.className = "bi bi-star-fill active";
+        } else {
+            star.className = "bi bi-star";
+        }
+    });
+}
+
+document.getElementById("reviewForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("reviewName").value.trim();
+    const review = document.getElementById("reviewText").value.trim();
+
+    if (selectedRating === 0) {
+        alert("Please select a star rating!");
+        return;
+    }
+
+    if (name === "" || review === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    const reviewList = document.getElementById("reviewList");
+
+    if (reviewList.querySelector(".text-muted")) {
+        reviewList.innerHTML = "";
+    }
+
+    const reviewCard = document.createElement("div");
+    reviewCard.className = "review-card";
+
+    const heading = document.createElement("h6");
+    heading.textContent = name;
+
+    const ratingText = document.createElement("div");
+    ratingText.className = "review-rating";
+    ratingText.textContent = "★".repeat(selectedRating) + "☆".repeat(5 - selectedRating);
+
+    const reviewText = document.createElement("p");
+    reviewText.textContent = review;
+
+    reviewCard.append(heading, ratingText, reviewText);
+    reviewList.prepend(reviewCard);
+
+    document.getElementById("reviewForm").reset();
+    selectedRating = 0;
+
+    document.querySelectorAll("#ratingStars i").forEach(star => {
+        star.className = "bi bi-star";
+    });
+
+    alert("Thank you! Your review has been submitted.");
+});
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>
